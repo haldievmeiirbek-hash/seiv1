@@ -277,7 +277,7 @@ void loop() {
 
 <section id="test"><h2>Тест</h2><p>Жоба бойынша 10 сұрақ. Әр жауаптан кейін түсіндірме шығады.</p><div id="q"></div></section>
 
-<section id="video"><h2>Бейне ролик</h2><div class="vid" id="vbox"></div><p>Бейнеде жоба қалай жасалғаны және сейфтің жұмысы көрсетіледі.</p>
+<section id="video"><h2>Бейне ролик</h2><div class="vid" id="vbox"></div><p><a href="https://youtu.be/fxfTaGqL3JA" target="_blank" rel="noopener">Бейнені YouTube-та ашу</a></p><p>Бейнеде жоба қалай жасалғаны және сейфтің жұмысы көрсетіледі.</p>
 <h3>Бейне талаптары</h3>
 <p>Ұзақтығы 5–10 минут, сапасы 1080p. Авторлардың дауысы мен бейнесі болуы керек.</p>
 <h3>Бейненің құрылымы</h3>
@@ -296,7 +296,7 @@ void loop() {
 <footer>Абай атындағы Қазақ ұлттық педагогикалық университеті, «Кодпен ашылатын сейф» жобасы</footer>
 <script>
 // Бейне сілтемесін осында жазыңыз: .mp4 файлына немесе YouTube сілтемесіне
-const VIDEO_URL="";
+const VIDEO_URL="https://youtu.be/fxfTaGqL3JA";
 const SL=[
 {"kind":"title","h":"Кодпен ашылатын сейф","sub":"Arduino Uno негізіндегі жоба","by":"Орындаған: Халдыев Мейірбек, Құанышқалиев Орынтай, Оспан Алтынай, Жақсыбай Рамазан","chk":"Тексерген: Тұрашова Шұғыла"},
 {"kind":"cards","h":"Жобаның өзектілігі","items":[["Кілт қажет емес","Кодты құлыптың кілті жоғалып кетпейді."],["Кодты ауыстыру оңай","Құпия кодты кез келген уақытта өзгертуге болады."],["Оқу үшін тиімді","Электроника мен бағдарламалау бір жобада меңгеріледі."]]},
@@ -330,7 +330,7 @@ q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;q.quer
 function video(){const b=document.getElementById('vbox'),u=VIDEO_URL.trim();
 if(!u){b.textContent='Бейне жақында осында қосылады.';return}
 const y=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
-b.innerHTML=y?'<iframe src="https://www.youtube.com/embed/'+y[1]+'" allowfullscreen title="Жоба бейнесі"></iframe>':'<video controls playsinline src="'+u+'"></video>'}
+b.innerHTML=y?'<iframe src="https://www.youtube.com/embed/'+y[1]+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Жоба бейнесі"></iframe>':'<video controls playsinline src="'+u+'"></video>'}
 let si=0;
 function pres(){const lg=document.querySelector('.brand img').src,tc=document.querySelector('#schema img').src,d=SL[si];
 const c=(a,nm)=>a.map((x,k)=>`<div class="c">${nm?`<span class="n">${k+1}</span>`:''}<b>${x[0]}</b>${x[1]}</div>`).join(''),R=(n,h)=>`<div class="row" style="grid-template-columns:${n}">${h}</div>`;
